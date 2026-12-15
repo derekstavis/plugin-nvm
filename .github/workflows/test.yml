@@ -40,7 +40,7 @@ jobs:
           sudo apt-get install -y gettext libncurses5-dev libncursesw5-dev
 
       - name: Cache compiled Fish
-        uses: actions/cache@v1
+        uses: actions/cache@v6
         if: matrix.fish == 'source'
         with:
           path: ~/fish-${{ env.FISH_RELEASE }}
