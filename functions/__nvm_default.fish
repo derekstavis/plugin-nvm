@@ -8,7 +8,9 @@ function __nvm_default -d "Print the folder of the default Node when it can be f
     read want < $NVM_DIR/alias/$want
   end
 
-  set -l names (string replace -r '.*/' '' -- $nodes/v*)
+  set -l dirs $nodes/v*
+  set -q dirs[1]; or return 1
+  set -l names (string replace -r '.*/' '' -- $dirs)
   if not contains -- $want node stable
     string match -qr '^v?(?<number>\d+(\.\d+){0,2})$' -- $want; or return 1
     set names (string match -r -- '^v'(string escape --style=regex -- $number)'(?:\.|$).*' $names)
